@@ -275,7 +275,7 @@ class _AddEditTaskSheetState extends State<AddEditTaskSheet> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.primary.withOpacity(0.08),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -403,7 +403,7 @@ class _AddEditTaskSheetState extends State<AddEditTaskSheet> {
                 return ChoiceChip(
                   label: Text(p.label),
                   selected: selected,
-                  selectedColor: p.color.withOpacity(0.22),
+                  selectedColor: p.color.withValues(alpha: 0.22),
                   onSelected: (_) => setState(() => _priority = p),
                 );
               }).toList(),
@@ -425,7 +425,7 @@ class _AddEditTaskSheetState extends State<AddEditTaskSheet> {
                   avatar: Icon(c.icon, size: 16, color: c.color),
                   label: Text(c.label),
                   selected: selected,
-                  selectedColor: c.color.withOpacity(0.18),
+                  selectedColor: c.color.withValues(alpha: 0.18),
                   onSelected: (_) => setState(() => _category = c),
                 );
               }).toList(),

@@ -28,7 +28,9 @@ class _HomeScreenState extends State<HomeScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final auth = context.read<AuthProvider>();
       final useCloud = auth.firebaseReady && !auth.isDemoMode;
-      context.read<TaskProvider>().bindUser(uid: auth.userId, useCloud: useCloud);
+      context
+          .read<TaskProvider>()
+          .bindUser(uid: auth.userId, useCloud: useCloud);
       context.read<ChatProvider>().bind(useCloud: useCloud);
     });
   }
@@ -184,7 +186,7 @@ class _TasksTabState extends State<_TasksTab> {
                           ),
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerHighest
-                                .withOpacity(0.6),
+                                .withValues(alpha: 0.6),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -221,7 +223,7 @@ class _TasksTabState extends State<_TasksTab> {
                           Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: Colors.white.withOpacity(0.18),
+                              color: Colors.white.withValues(alpha: 0.18),
                               borderRadius: BorderRadius.circular(12),
                             ),
                             child: const Icon(
@@ -238,7 +240,7 @@ class _TasksTabState extends State<_TasksTab> {
                                 Text(
                                   'SMART FOCUS · ${provider.pendingCount} LEFT',
                                   style: TextStyle(
-                                    color: Colors.white.withOpacity(0.85),
+                                    color: Colors.white.withValues(alpha: 0.85),
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 0.6,
@@ -317,7 +319,7 @@ class _TasksTabState extends State<_TasksTab> {
                             avatar: Icon(c.icon, size: 15, color: c.color),
                             label: Text(c.label),
                             selected: selected,
-                            selectedColor: c.color.withOpacity(0.18),
+                            selectedColor: c.color.withValues(alpha: 0.18),
                             visualDensity: VisualDensity.compact,
                             onSelected: (_) => provider.setCategory(c),
                           ),
@@ -382,8 +384,7 @@ class _TasksTabState extends State<_TasksTab> {
                               content: Text('Deleted "${removed.title}"'),
                               action: SnackBarAction(
                                 label: 'Undo',
-                                onPressed: () =>
-                                    provider.restoreTask(removed),
+                                onPressed: () => provider.restoreTask(removed),
                               ),
                             ),
                           );

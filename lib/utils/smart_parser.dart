@@ -33,8 +33,9 @@ class SmartTaskParser {
       RegExp(r'\B!(low|med|medium|high|urgent)\b', caseSensitive: false);
   static final RegExp _priorityCodeRegex =
       RegExp(r'\b(p[1-4])\b', caseSensitive: false);
-  static final RegExp _categoryRegex =
-      RegExp(r'\B#(work|study|personal|health|errands)\b', caseSensitive: false);
+  static final RegExp _categoryRegex = RegExp(
+      r'\B#(work|study|personal|health|errands)\b',
+      caseSensitive: false);
   static final RegExp _durationRegex =
       RegExp(r'\b(\d{1,3})\s*(m|min|mins|h|hr|hrs)\b', caseSensitive: false);
   static final RegExp _isoDateRegex = RegExp(r'\b(\d{4}-\d{2}-\d{2})\b');

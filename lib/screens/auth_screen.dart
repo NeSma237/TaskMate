@@ -123,10 +123,11 @@ class _AuthScreenState extends State<AuthScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF59E0B).withOpacity(0.12),
+                        color: const Color(0xFFF59E0B).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: const Color(0xFFF59E0B).withOpacity(0.35),
+                          color:
+                              const Color(0xFFF59E0B).withValues(alpha: 0.35),
                         ),
                       ),
                       child: const Row(
@@ -174,10 +175,9 @@ class _AuthScreenState extends State<AuthScreen> {
                             labelText: 'Email address',
                             prefixIcon: Icon(Icons.email_outlined),
                           ),
-                          validator: (val) =>
-                              val == null || !val.contains('@')
-                                  ? 'Enter a valid email.'
-                                  : null,
+                          validator: (val) => val == null || !val.contains('@')
+                              ? 'Enter a valid email.'
+                              : null,
                         ),
                         const SizedBox(height: 12),
                         TextFormField(
@@ -233,7 +233,8 @@ class _AuthScreenState extends State<AuthScreen> {
                   SizedBox(
                     height: 48,
                     child: OutlinedButton.icon(
-                      onPressed: auth.isBusy ? null : () => auth.enterDemoMode(),
+                      onPressed:
+                          auth.isBusy ? null : () => auth.enterDemoMode(),
                       icon: const Icon(Icons.rocket_launch_outlined, size: 18),
                       label: const Text('Continue in Demo Mode'),
                     ),

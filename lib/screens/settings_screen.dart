@@ -98,7 +98,8 @@ class SettingsScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 24,
-                    backgroundColor: theme.colorScheme.primary.withOpacity(0.14),
+                    backgroundColor:
+                        theme.colorScheme.primary.withValues(alpha: 0.14),
                     child: Icon(
                       Icons.person_rounded,
                       color: theme.colorScheme.primary,
@@ -294,7 +295,7 @@ class _SyntaxRow extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withOpacity(0.1),
+              color: theme.colorScheme.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(

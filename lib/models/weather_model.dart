@@ -104,8 +104,7 @@ class WeatherReport {
           minTempC: i < minTemps.length
               ? (minTemps[i] as num?)?.toDouble() ?? 0.0
               : 0.0,
-          weatherCode:
-              i < codes.length ? (codes[i] as num?)?.toInt() ?? 0 : 0,
+          weatherCode: i < codes.length ? (codes[i] as num?)?.toInt() ?? 0 : 0,
         ),
       );
     }
@@ -115,8 +114,7 @@ class WeatherReport {
       temperatureC: (current['temperature_2m'] as num?)?.toDouble() ?? 0.0,
       windSpeedKmh: (current['wind_speed_10m'] as num?)?.toDouble() ?? 0.0,
       weatherCode: (current['weather_code'] as num?)?.toInt() ?? 0,
-      relativeHumidity:
-          (current['relative_humidity_2m'] as num?)?.toInt() ?? 0,
+      relativeHumidity: (current['relative_humidity_2m'] as num?)?.toInt() ?? 0,
       dailyForecast: forecasts,
       fetchedAt: DateTime.now(),
     );

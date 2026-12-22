@@ -128,7 +128,8 @@ class ExternalApiService {
     final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
       'latitude': city.latitude.toStringAsFixed(4),
       'longitude': city.longitude.toStringAsFixed(4),
-      'current': 'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m',
+      'current':
+          'temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m',
       'daily': 'weather_code,temperature_2m_max,temperature_2m_min',
       'timezone': 'auto',
       'forecast_days': '5',

@@ -35,10 +35,9 @@ class AuthProvider extends ChangeNotifier {
   String? get errorMessage => _errorMessage;
 
   String get userId => _firebaseUser?.uid ?? 'demo-user';
-  String get displayName =>
-      _firebaseUser?.displayName?.isNotEmpty == true
-          ? _firebaseUser!.displayName!
-          : _demoDisplayName;
+  String get displayName => _firebaseUser?.displayName?.isNotEmpty == true
+      ? _firebaseUser!.displayName!
+      : _demoDisplayName;
   String get email => _firebaseUser?.email ?? _demoEmail;
 
   void clearError() {

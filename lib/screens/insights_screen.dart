@@ -44,7 +44,7 @@ class InsightsScreen extends StatelessWidget {
                           strokeWidth: 9,
                           strokeCap: StrokeCap.round,
                           backgroundColor:
-                              theme.colorScheme.primary.withOpacity(0.12),
+                              theme.colorScheme.primary.withValues(alpha: 0.12),
                         ),
                         Center(
                           child: Text(
@@ -128,11 +128,11 @@ class InsightsScreen extends StatelessWidget {
           // Smart Focus Recommendation
           if (focus != null) ...[
             Card(
-              color: theme.colorScheme.primary.withOpacity(0.08),
+              color: theme.colorScheme.primary.withValues(alpha: 0.08),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
                 side: BorderSide(
-                  color: theme.colorScheme.primary.withOpacity(0.25),
+                  color: theme.colorScheme.primary.withValues(alpha: 0.25),
                 ),
               ),
               child: Padding(
@@ -218,8 +218,8 @@ class InsightsScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: List.generate(7, (idx) {
                         final count = weeklyCounts[idx];
-                        final day = DateTime.now()
-                            .subtract(Duration(days: 6 - idx));
+                        final day =
+                            DateTime.now().subtract(Duration(days: 6 - idx));
                         final ratio = count / maxWeekly;
                         return Expanded(
                           child: Column(
@@ -240,7 +240,7 @@ class InsightsScreen extends StatelessWidget {
                                   color: count > 0
                                       ? theme.colorScheme.primary
                                       : theme.colorScheme.primary
-                                          .withOpacity(0.14),
+                                          .withValues(alpha: 0.14),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                               ),
@@ -303,7 +303,8 @@ class InsightsScreen extends StatelessWidget {
                                 value: count / totalPending,
                                 minHeight: 8,
                                 color: c.color,
-                                backgroundColor: c.color.withOpacity(0.12),
+                                backgroundColor:
+                                    c.color.withValues(alpha: 0.12),
                               ),
                             ),
                           ),
@@ -375,7 +376,8 @@ class InsightsScreen extends StatelessWidget {
                                 value: count / totalPending,
                                 minHeight: 8,
                                 color: p.color,
-                                backgroundColor: p.color.withOpacity(0.12),
+                                backgroundColor:
+                                    p.color.withValues(alpha: 0.12),
                               ),
                             ),
                           ),

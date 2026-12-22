@@ -85,9 +85,8 @@ class _ChatScreenState extends State<ChatScreen> {
                       final msg = chat.messages[index];
                       final isMe = msg.senderId == auth.userId;
                       return Align(
-                        alignment: isMe
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
+                        alignment:
+                            isMe ? Alignment.centerRight : Alignment.centerLeft,
                         child: Container(
                           constraints: const BoxConstraints(maxWidth: 290),
                           margin: const EdgeInsets.only(bottom: 10),
@@ -134,7 +133,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 style: TextStyle(
                                   fontSize: 10,
                                   color: isMe
-                                      ? Colors.white.withOpacity(0.75)
+                                      ? Colors.white.withValues(alpha: 0.75)
                                       : theme.colorScheme.onSurfaceVariant,
                                 ),
                               ),

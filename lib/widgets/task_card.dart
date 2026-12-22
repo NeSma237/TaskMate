@@ -69,7 +69,7 @@ class _TaskCardState extends State<TaskCard> {
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: const Color(0xFF10B981).withOpacity(0.16),
+          color: const Color(0xFF10B981).withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(18),
         ),
         child: const Row(
@@ -90,7 +90,7 @@ class _TaskCardState extends State<TaskCard> {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.symmetric(horizontal: 20),
         decoration: BoxDecoration(
-          color: const Color(0xFFEF4444).withOpacity(0.16),
+          color: const Color(0xFFEF4444).withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(18),
         ),
         child: const Row(
@@ -120,7 +120,7 @@ class _TaskCardState extends State<TaskCard> {
                 Container(
                   width: 4.5,
                   color: task.isCompleted
-                      ? Colors.grey.withOpacity(0.35)
+                      ? Colors.grey.withValues(alpha: 0.35)
                       : task.priority.color,
                 ),
                 Expanded(
@@ -138,7 +138,8 @@ class _TaskCardState extends State<TaskCard> {
                                 duration: const Duration(milliseconds: 180),
                                 width: 24,
                                 height: 24,
-                                margin: const EdgeInsets.only(top: 1, right: 12),
+                                margin:
+                                    const EdgeInsets.only(top: 1, right: 12),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   color: task.isCompleted
@@ -180,7 +181,8 @@ class _TaskCardState extends State<TaskCard> {
                                       task.notes,
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.bodySmall?.copyWith(
+                                      style:
+                                          theme.textTheme.bodySmall?.copyWith(
                                         color:
                                             theme.colorScheme.onSurfaceVariant,
                                       ),
@@ -320,7 +322,7 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.11),
+        color: color.withValues(alpha: 0.11),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

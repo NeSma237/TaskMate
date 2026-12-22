@@ -271,7 +271,7 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: theme.colorScheme.primary.withOpacity(0.08),
+                color: theme.colorScheme.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
@@ -364,7 +364,8 @@ class _ExploreHubScreenState extends State<ExploreHubScreen> {
           child: Card(
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: theme.colorScheme.primary.withOpacity(0.12),
+                backgroundColor:
+                    theme.colorScheme.primary.withValues(alpha: 0.12),
                 child: Icon(
                   Icons.event_rounded,
                   color: theme.colorScheme.primary,
